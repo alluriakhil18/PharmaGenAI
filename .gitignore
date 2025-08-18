@@ -1,1 +1,14 @@
+
 node_modules/
+
+
+*.pth
+
+
+*.nii
+*.nii.gz
+
+
+backend/latest
+backend/python/static/predicted_nii/
+backend/python/static/original_nii/
