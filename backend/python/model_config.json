@@ -1,0 +1,14 @@
+{
+    "img_size": 32,
+    "patch_size": 4,
+    "in_channels": 3,
+    "num_classes": 10,
+    "embedding_dim": 48,
+    "num_transformer_layers": 12,
+    "num_heads": 4,
+    "mlp_size": 3072,
+    "attn_dropout": 0,
+    "mlp_dropout": 0.1,
+    "embedding_dropout": 0.1
+  }
+  

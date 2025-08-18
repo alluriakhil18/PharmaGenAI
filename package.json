@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "3dmol": "^2.4.2",
+    "axios": "^1.9.0",
+    "lucide-react": "^0.503.0",
+    "react-dropzone": "^14.3.8"
+  }
+}

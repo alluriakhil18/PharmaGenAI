@@ -1,0 +1,495 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Montserrat:wght@300;400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+ 
+}
+
+:root {
+  /* Modern gradient color palette */
+  --primary-color: #64ffda; /* Teal for brand identity */
+  --secondary-color: #0ea5e9; /* Vibrant blue */
+  --accent-color-1: #f43f5e; /* Vibrant red */
+  --accent-color-2: #facc15; /* Vibrant yellow */
+  --accent-color-3: #10b981; /* Vibrant green */
+  --accent-color-4: #8b5cf6; /* Vibrant purple */
+  --accent-color-5: #ec4899; /* Vibrant pink */
+
+  /* Background gradients */
+  --bg-dark: #111827; /* Dark base */
+  --bg-medium: #1e293b; /* Medium dark */
+
+  /* Text colors */
+  --text-light: #f8fafc;
+  --text-medium: #cbd5e1;
+  --text-dark: #0f172a;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-dark) 0%, #1f4d7a 50%, var(--bg-dark) 100%);
+  color: var(--text-light);
+  display: flex;
+  justify-content: flex-start; /* Changed to flex-start to align content to the left */
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Advanced Atom animation */
+.atom-container {
+  position: fixed;
+  top: 0;
+  left: 65%; /* Moved further right to prevent overlap */
+  width: 50%; /* Occupy the right half */
+  height: 100%;
+  z-index: 1;
+  overflow: visible; /* Allow orbits to go outside */
+  opacity: 0.8; /* Reduced opacity to make content more visible */
+  pointer-events: none;
+}
+
+.atom {
+  position: absolute;
+  top: 50%;
+  left: 25%; /* Shift the atom towards the left of its container */
+  transform: translate(-50%, -50%);
+  width: 140vh; /* Slightly larger */
+  height: 140vh; /* Slightly larger */
+}
+
+.nucleus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle, var(--primary-color), var(--secondary-color));
+  border-radius: 50%;
+  box-shadow: 0 0 35px rgba(224, 136, 5, 0.8);
+  animation: pulse 4s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 35px rgba(215, 190, 147, 0.8);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: 0 0 50px rgba(100, 255, 218, 1);
+  }
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+/* More orbits with different sizes, angles and speeds */
+.orbit:nth-child(2) {
+  width: 180px;
+  height: 180px;
+  animation: rotate 8s linear infinite;
+}
+
+.orbit:nth-child(3) {
+  width: 300px;
+  height: 300px;
+  animation: rotate 12s linear infinite;
+  transform: translate(-50%, -50%) rotate(60deg);
+}
+
+.orbit:nth-child(4) {
+  width: 450px;
+  height: 450px;
+  animation: rotate 16s linear infinite;
+  transform: translate(-50%, -50%) rotate(30deg);
+}
+
+.orbit:nth-child(5) {
+  width: 600px;
+  height: 600px;
+  animation: rotate 20s linear infinite;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.orbit:nth-child(6) {
+  width: 750px;
+  height: 750px;
+  animation: rotate 24s linear infinite;
+  transform: translate(-50%, -50%) rotate(15deg);
+}
+
+.orbit:nth-child(7) {
+  width: 900px;
+  height: 900px;
+  animation: rotate 28s linear infinite;
+  transform: translate(-50%, -50%) rotate(75deg);
+}
+
+.electron {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px currentColor;
+  animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 12px currentColor; }
+  100% { box-shadow: 0 0 25px currentColor, 0 0 40px currentColor; }
+}
+
+/* Different colored electrons */
+.orbit:nth-child(2) .electron {
+  top: -8px;
+  left: calc(50% - 8px);
+  background-color: var(--accent-color-1);
+  color: var(--accent-color-1);
+}
+
+.orbit:nth-child(3) .electron {
+  top: -8px;
+  left: calc(50% - 8px);
+  background-color: var(--accent-color-2);
+  color: var(--accent-color-2);
+}
+
+.orbit:nth-child(4) .electron {
+  top: -8px;
+  left: calc(50% - 8px);
+  background-color: var(--accent-color-3);
+  color: var(--accent-color-3);
+}
+
+.orbit:nth-child(5) .electron {
+  top: -8px;
+  left: calc(50% - 8px);
+  background-color: var(--accent-color-4);
+  color: var(--accent-color-4);
+}
+
+.orbit:nth-child(6) .electron {
+  top: -8px;
+  left: calc(50% - 8px);
+  background-color: var(--accent-color-5);
+  color: var(--accent-color-5);
+}
+
+.orbit:nth-child(7) .electron {
+  top: -8px;
+  left: calc(50% - 8px);
+  background-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+@keyframes rotate {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Modified Landing Container */
+.landing-container {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  z-index: 2;
+  width: 50%; /* Reduced width to position more to the left */
+  max-width: 700px; /* Limit maximum width */
+  
+  justify-content: flex-start;
+  align-items: center;
+  /* Removed any background, border or box-shadow to eliminate box-like appearance */
+}
+
+.split-layout {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 40px;
+}
+
+.left-section {
+  flex: 1;
+  padding-right: 20px;
+  text-align: left;
+}
+
+.right-section {
+  display: none; /* Hide the right section as it's not needed and animation is fixed */
+}
+
+.landing-content {
+  max-width: 100%;
+}
+
+/* Typography with gradient effects */
+.landing-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 5.9rem;
+  font-weight: 600;
+  margin-bottom: 50px;
+  line-height: 1.0;
+  letter-spacing: -1px;
+  background: linear-gradient(to right, var(--primary-color), #7ee7ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: titleGradient 8s ease infinite, fadeIn 1s ease-in-out;
+  text-shadow: 0 5px 15px rgba(14, 233, 80, 0.2);
+}
+
+@keyframes titleGradient {
+  0%, 100% {
+    background-position: 10% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.landing-paragraph {
+  font-size: 1.40rem;
+  font-weight: 200;
+  margin-bottom: 70px;
+  color: var(--text-medium);
+  line-height: 1.9;
+  max-width: 100%;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Premium button styles */
+.landing-button-container {
+  display: flex;
+  gap: 60px;
+  margin-top: 60px;
+}
+
+/* Basic button styling */
+.landing-button {
+  padding: 16px 32px;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  min-width: 160px;
+  text-align: center;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* Sign Up button - ultra premium style */
+.landing-button.primary {
+  background: linear-gradient(45deg, var(--accent-color-3), var(--primary-color));
+  color: var(--text-dark);
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.5);
+  z-index: 2;
+}
+
+/* Login button - elegant ghost style */
+.landing-button.secondary {
+  background: linear-gradient(45deg, var(--accent-color-3), var(--primary-color));
+  color: var(--text-dark);
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.5);
+  z-index: 2;
+}
+
+/* Enhanced hover effects */
+.landing-button.primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.7s;
+}
+
+.landing-button.primary:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 15px 30px -5px rgba(16, 185, 129, 0.6);
+}
+
+.landing-button.secondary:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 15px 30px -5px rgba(16, 185, 129, 0.6);
+}
+
+.landing-button.primary:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.7s;
+}
+
+.landing-button:focus {
+  outline: none;
+}
+
+/* Feature cards section */
+.features-section {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  animation: fadeInUp 2s ease-in-out;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+  border-color: rgba(100, 255, 218, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.feature-icon {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.feature-card:nth-child(1) .feature-icon {
+  color: var(--accent-color-1);
+}
+
+.feature-card:nth-child(2) .feature-icon {
+  color: var(--accent-color-3);
+}
+
+.feature-card:nth-child(3) .feature-icon {
+  color: var(--accent-color-4);
+}
+
+.feature-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text-light);
+}
+
+.feature-text {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--text-medium);
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Centered layout for mobile */
+@media (max-width: 1024px) {
+  .landing-container {
+    padding: 40px 20px;
+    width: 80%; /* Increase width on medium screens */
+    margin-left: 5%; /* Keep some left margin */
+  }
+
+  .atom-container {
+    left: 70%; /* Push further right on medium screens */
+    opacity: 0.5; /* Make more transparent on smaller screens */
+  }
+
+  .features-section {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns instead of 3 */
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-container {
+    width: 90%;
+    padding: 40px 20px;
+    margin: 0 auto; /* Center on small screens */
+  }
+
+  .landing-title {
+    font-size: 3rem;
+  }
+
+  .landing-paragraph {
+    font-size: 1.1rem;
+  }
+
+  .atom-container {
+    left: 50%; /* Center the atom */
+    width: 100%;
+    opacity: 0.3; /* Make even more transparent */
+  }
+
+  .atom {
+    width: 150vw;
+    height: 150vw;
+  }
+
+  .features-section {
+    grid-template-columns: 1fr; /* Single column */
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-container {
+    width: 95%;
+    padding: 30px 15px;
+  }
+
+  .landing-title {
+    font-size: 2.5rem;
+  }
+
+  .landing-paragraph {
+    font-size: 1rem;
+  }
+
+  .landing-button-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .landing-button {
+    width: 100%;
+  }
+}

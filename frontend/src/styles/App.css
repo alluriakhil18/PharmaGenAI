@@ -1,0 +1,66 @@
+/* Reset html/body to allow full-page scrolling */
+html, body {
+  height: auto;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Change body overflow to auto, remove centering flex (handled in React) */
+body {
+  overflow-y: auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #e0f7fa, #f1f8e9, #e8f5e9);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: #2e3d49;
+  position: relative;
+}
+
+/* Push all page content down by the height of your Navbar */
+#root, /* if using CRA */
+.App, /* if your top div has className="App" */
+.dashboard-page { /* or whatever wrapper classname you use */
+  padding-top: 70px; /* match your Navbar height */
+}
+
+/* If you have a secondary nav under the Navbar */
+.sub-nav {
+  position: sticky;
+  top: 70px;     /* push under Navbar */
+  z-index: 100;
+  background: #fff;
+}
+
+/* Your existing model‑card hover */
+.model-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Example nav container styling */
+.nav-container {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.nav-item {
+  padding: 10px 15px;
+  margin-right: 10px;
+  background-color: #333;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background-color: #1573d7;
+}
+
+/* Keyframe animation preserved */
+@keyframes gradientBG {
+  0%   { background-position:   0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position:   0% 50%; }
+}
