@@ -29,7 +29,7 @@ dist/
 build/
 out/
 
-# Python-related (if backend uses Python)
+# Python-related
 __pycache__/
 *.pyc
 *.pyo
@@ -41,6 +41,15 @@ __pycache__/
 *.h5
 *.ckpt
 *.joblib
+
+# NIfTI medical imaging files (too large for GitHub)
+*.nii
+*.nii.gz
+
+# Specific large folders in your project
+backend/python/static/predicted_nii/
+backend/python/static/original_nii/
+backend/latest
 
 # Cache
 .cache/
