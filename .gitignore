@@ -70,3 +70,11 @@ venv/
 
 # Local config
 model_config.json
+backend/python/temp_nii_uploads/
+backend/python/static/predicted_nii/
+backend/python/static/original_nii/
+backend/python/checkpoint.pth
+backend/python/latest
+*.nii
+*.nii.gz
+*.pth
