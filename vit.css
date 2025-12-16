@@ -6,12 +6,12 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 40px;
+    padding: 45px;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #2c3e50;
   }
   
-  .card {
+  .card {SS
     background: #ffffff;
     border-radius: 15px;
     padding: 40px 30px;
